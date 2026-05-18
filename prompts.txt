@@ -1,0 +1,66 @@
+Rad this docs and explain me in simple terms step by step:
+    Playwright Python Docs: https://playwright.dev/python/docs/intro
+    Playwright Selectors: https://playwright.dev/python/docs/selectors
+    Playwright Locators: https://playwright.dev/python/docs/locators
+    uv Documentation: https://docs.astral.sh/uv/
+    Python JSON module: https://docs.python.org/3/library/json.html
+
+what is sync_playwright and how do I use it?
+how do I store a playwright page inside a class?
+how to open a website using playwright in python
+explain me wait_until='domcontentloaded' in playwright in simple terms and practical way
+how to handle timeout errors in playwright?
+difference between wait_for_timeout and wait_for_selector
+what is query_selector in playwright?"
+how to scrape multiple articles
+how to store multiple scraped data in one json file like this
+            {
+        "entertainment_news": [
+        {
+        "title": "Article headline here",
+        "image_url": "https://...",
+        "category": "मनो रञ्जन",
+        "author": "Author Name"
+        },
+        {
+        "title": "Second article headline",
+        "image_url": "https://...",
+        "category": "बलि उड",
+        "author": null
+        }
+        ],
+        "cartoon_of_the_day": {
+        "title": "Cartoon title",
+        "image_url": "https://...",
+        "author": "Cartoonist Name"
+        }
+        }
+
+explaint this all with its functions and how does it works what are used of it step by step in simple terms as a beginner level
+    # Navigation
+    page.goto("https://example.com")
+    page.click("a.nav-link")
+    # Waiting for elements
+    page.wait_for_selector(".article-card")
+    page.wait_for_load_state("networkidle")
+    # Selecting elements
+    elements = page.query_selector_all(".news-item") # Multiple elements
+    element = page.query_selector(".single-item") # Single element
+    # Extracting data from single element
+    text = element.text_content()
+    href = element.get_attribute("href")
+    src = element.query_selector("img").get_attribute("src")
+    # Looping through elements
+    cards = page.query_selector_all(".news-card")
+    for card in cards:
+    title = card.query_selector("h2").text_content()
+    image = card.query_selector("img").get_attribute("src")
+    # Handling missing elements safely
+
+    Page 6
+    author_el = card.query_selector(".author")
+    author_name = author_el.text_content() if author_el else None
+    # Using locators (recommended approach)
+    page.locator(".news-card").first.click()
+    titles = page.locator(".news-card h2").all_text_contents()
+
